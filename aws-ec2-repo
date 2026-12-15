@@ -1,1 +1,106 @@
+# Launch an Ubuntu Server on AWS EC2 and Connect via SSH
+
+A step-by-step guide to creating a free-tier Linux (Ubuntu) instance on AWS EC2 and connecting to it with SSH from your own computer.
+
+## Quick Steps
+
+1. Open an AWS account
+2. Open **EC2**
+3. Select an AWS Region
+4. Click **Launch instance**
+5. Enter **Name and tags**
+6. Select **Ubuntu** under *Application and OS Images*
+7. Choose the **Instance type**
+8. Create a **key pair**
+9. Keep the default **Network settings / Security Group**
+10. Click **Launch instance**
+11. Select the instance and click **Connect**
+12. Select **SSH client**
+13. Copy the SSH command
+14. Open **CMD** and go to the Downloads folder (`cd Downloads`)
+15. Paste the SSH command
+16. Type **yes** when prompted
+17. You are now connected to the Ubuntu server 🎉
+
+---
+
+## Detailed Guide
+
+### 1. Log in to AWS
+
+Log in to your free AWS account (or [sign up for free](https://aws.amazon.com/free/)).
+
+![Log in to AWS](images/01-login.png)
+
+### 2. Open EC2 and click "Launch instance"
+
+Search for **EC2**, select a region, then click **Launch instance**.
+
+![Search EC2 and launch instance](images/02-search-ec2-launch.png)
+
+### 3. Launch without a walkthrough
+
+We are creating a **Linux instance**, so click **Launch without a walkthrough**.
+
+![Launch without a walkthrough](images/03-launch-without-walkthrough.png)
+
+### 4. Name and operating system
+
+- **Name and tags:** enter any server name you like.
+- **Application and OS Images (Amazon Machine Image):** choose the OS you want, for example **Ubuntu**.
+
+![Name and Ubuntu AMI](images/04-name-and-ubuntu-ami.png)
+
+### 5. Create a key pair (login)
+
+Click **Create new key pair**, enter any name (for example `My-fast-key`), then click **Create key pair**. The `.pem` key file is downloaded automatically to your **Downloads** folder.
+
+![Create key pair](images/05-create-key-pair.png)
+
+### 6. Launch the instance
+
+Click **Launch instance**. The virtual server will be created.
+
+![Launch instance](images/06-launch-instance.png)
+
+### 7. Connect to the server
+
+Select the instance and click **Connect**.
+
+![Select instance and Connect](images/07-select-connect.png)
+
+### 8. Choose the SSH client tab
+
+Open the **SSH client** tab. Under **"4. Connect to your instance using its Public DNS"**, copy the `ssh -i ...` command.
+
+![SSH client tab](images/08-ssh-client.png)
+
+### 9. Run the SSH command
+
+Open **Command Prompt (CMD)** and go to the folder where the key was saved:
+
+```bash
+cd Downloads
+```
+
+Press **Enter**, paste the SSH command you copied, and press **Enter**. It looks like this:
+
+```bash
+ssh -i "My-fast-key.pem" ubuntu@<your-public-dns>.compute-1.amazonaws.com
+```
+
+When prompted, type `yes` and press **Enter**.
+
+![Run SSH command in CMD](images/09-cmd-ssh-command.png)
+
+### 10. Connected!
+
+You are now logged in to your Ubuntu server.
+
+![Connected to Ubuntu server](images/10-connected-ubuntu.png)
+
+---
+
+> **Tip (Linux/macOS):** if SSH complains the key is too open, run `chmod 400 "My-fast-key.pem"` first.
+> **Remember:** stop or terminate the instance when you're done to avoid charges.
 
